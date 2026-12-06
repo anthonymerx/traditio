@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05
+
+- Keep an in-progress offline save running when the tab regains focus or connectivity. A worker change still starts a fresh edition check.
+
 ## Unreleased — 2026-11-03
 
 - Add a craft-dispute workshop for Gaius 2.77–79: six cases, rival ownership

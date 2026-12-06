@@ -45,7 +45,14 @@ export function installOffline(status: HTMLElement, saveEditable: HTMLElement): 
   const watched = new WeakSet<ServiceWorker>();
   let request = 0;
   let hasBeenReady = false;
-  let retaining: { request: number; restored: boolean } | undefined;
+  let retaining:
+    | {
+        controller: ServiceWorker | null;
+        registration: ServiceWorkerRegistration | undefined;
+        worker: ServiceWorker;
+        restored: boolean;
+      }
+    | undefined;
   let pending: (() => void) | undefined;
   type Progress = {
     type?: unknown;
@@ -187,15 +194,24 @@ export function installOffline(status: HTMLElement, saveEditable: HTMLElement): 
     }
   }
   async function inspect(): Promise<void> {
+    const controller = navigator.serviceWorker.controller;
+    // Lifecycle notifications can arrive between the last response's headers and
+    // body. The same worker's saving job will check the whole edition when done.
+    if (
+      retaining &&
+      retaining.controller === controller &&
+      (controller ?? retaining.registration?.active) === retaining.worker
+    )
+      return;
     const id = ++request;
     pending?.();
     pending = undefined;
-    const controller = navigator.serviceWorker.controller;
     // A newly introduced route can remain uncontrolled while the new worker
     // waits for older tabs. Ask the active worker which edition is saved too.
-    const worker =
-      controller ||
-      (await navigator.serviceWorker.getRegistration(import.meta.env.BASE_URL))?.active;
+    const registration = controller
+      ? undefined
+      : await navigator.serviceWorker.getRegistration(import.meta.env.BASE_URL);
+    const worker = controller ?? registration?.active;
     if (id !== request || controller !== navigator.serviceWorker.controller) return;
     if (!worker) {
       status.textContent = "Preparing this edition for offline reading…";
@@ -248,7 +264,7 @@ export function installOffline(status: HTMLElement, saveEditable: HTMLElement): 
         navigator.onLine
       ) {
         const job = new AbortController();
-        const saving = { request: id, restored: false };
+        const saving = { controller, registration, worker, restored: false };
         retaining = saving;
         const timer = window.setTimeout(
           () => job.abort(new DOMException("Offline saving took too long", "TimeoutError")),
@@ -261,25 +277,22 @@ export function installOffline(status: HTMLElement, saveEditable: HTMLElement): 
           if (pending === stop) pending = undefined;
         };
         pending = stop;
+        const finish = (recheck: boolean) => {
+          clearTimeout(timer);
+          if (retaining !== saving) return;
+          retaining = undefined;
+          pending = undefined;
+          if (recheck) void inspect();
+          else
+            status.textContent =
+              "This edition is not fully available offline. Save editable work before reloading to continue saving its remaining files.";
+        };
         void retain(files, job.signal, (text) => {
           if (id === request) status.textContent = text;
-        })
-          .then(() => {
-            if (id === request) void inspect();
-          })
-          .catch(() => {
-            if (id === request) {
-              if (saving.restored) void inspect();
-              else
-                status.textContent =
-                  "This edition is not fully available offline. Save editable work before reloading to continue saving its remaining files.";
-            }
-          })
-          .finally(() => {
-            clearTimeout(timer);
-            if (retaining === saving) retaining = undefined;
-            if (pending === stop) pending = undefined;
-          });
+        }).then(
+          () => finish(true),
+          () => finish(saving.restored),
+        );
         return;
       }
       if (value && value.edition === expected && value.complete === true && controller)
@@ -331,7 +344,7 @@ export function installOffline(status: HTMLElement, saveEditable: HTMLElement): 
       // The worker caches the last file before returning its verified Response.
       // Do not cancel that still-returning read merely because storage is complete.
       // The saving job asks for an independent full check when it settles.
-      if (value.type === "inventory-restored" && retaining?.request === request) {
+      if (value.type === "inventory-restored" && retaining && retaining.worker === event.source) {
         retaining.restored = true;
         return;
       }

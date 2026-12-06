@@ -250,6 +250,23 @@ try {
       server.limit(128000);
       const cold = await browser.newContext({ viewport: { width: 375, height: 1000 } });
       await cold.addInitScript(instrument);
+      await cold.addInitScript(() => {
+        const fetchFile = window.fetch.bind(window);
+        window.lastReadInterrupted = null;
+        window.fetch = async (url, options) => {
+          const response = await fetchFile(url, options);
+          if (
+            String(url).endsWith("/sources/work-NOTICE.txt") &&
+            window.lastReadInterrupted === null
+          ) {
+            // Deliver a lifecycle notification after the worker returns the final
+            // file's headers, while the saving job still needs to read its body.
+            window.dispatchEvent(new Event("online"));
+            window.lastReadInterrupted = options.signal.aborted;
+          }
+          return response;
+        };
+      });
       const coldPage = await cold.newPage();
       const finalFileFailures = [];
       coldPage.on("requestfailed", (r) => {
@@ -265,6 +282,11 @@ try {
       await says(coldPage, "river-scan-status", "Complete image checked", 180000);
       await scan(coldPage, "river-scan", large);
       await ready(coldPage, 240000);
+      assert.equal(
+        await coldPage.evaluate(() => window.lastReadInterrupted),
+        false,
+        "An online notification during the final response must preserve the active read",
+      );
       assert.deepEqual(
         finalFileFailures,
         [],
