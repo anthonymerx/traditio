@@ -123,7 +123,12 @@ for (const [path, pages] of bundles) {
   ]) {
     // Readings retained before the 2026-11-01 relicense carry the MIT license and
     // notice they were saved under; docs/licensing keeps those exact texts.
-    const accepted = [await readFile(`public/${source}`, "utf8")];
+    // The November craft notebook embeds the license from before the GitHub rename.
+    const licenseAtCapture =
+      path === "docs/craft-review/notebook.html.gz" && source === "LICENSE.txt"
+        ? "docs/licensing/before-2026-12-07/LICENSE.txt"
+        : `public/${source}`;
+    const accepted = [await readFile(licenseAtCapture, "utf8")];
     if (
       path !== "docs/craft-review/notebook.html.gz" &&
       (source === "LICENSE.txt" || source === "sources/NOTICE.txt")
