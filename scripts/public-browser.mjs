@@ -10,7 +10,7 @@ import { argumentJourney, offlineArgument } from "./argument-journey.mjs";
 import { assertSameBytes } from "./byte-identity.mjs";
 import { checkEmbeddedPages, retainedRoomJourney } from "./retained-room-journey.mjs";
 
-const base = "https://antonsoo.github.io/traditio/";
+const base = "https://anthonymerx.github.io/traditio/";
 const output = resolve(process.env.REVIEW_OUTPUT || "studies/publication");
 const scratch = resolve("test-results/public");
 await mkdir(output, { recursive: true });
@@ -56,11 +56,11 @@ proxy.on("connect", (request, client, head) => {
     client.end("HTTP/1.1 503 Offline review\r\n\r\n");
     return;
   }
-  if (request.url !== "antonsoo.github.io:443") {
+  if (request.url !== "anthonymerx.github.io:443") {
     client.end("HTTP/1.1 403 Forbidden\r\n\r\n");
     return;
   }
-  const upstream = connect(443, "antonsoo.github.io");
+  const upstream = connect(443, "anthonymerx.github.io");
   for (const socket of [client, upstream]) {
     sockets.add(socket);
     socket.on("close", () => sockets.delete(socket));

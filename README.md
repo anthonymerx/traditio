@@ -3,7 +3,7 @@
 **Change a fact in a Roman ownership case. Follow the title, then read the Latin.**
 
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-172b43)](LICENSE)
-[![Live workshop](https://img.shields.io/badge/live-workshop-286491)](https://antonsoo.github.io/traditio/)
+[![Live workshop](https://img.shields.io/badge/live-workshop-286491)](https://anthonymerx.github.io/traditio/)
 
 ![A mule is in Aulus's possession and in bonis, while Lucius retains civil title](docs/assets/workshop-chromium-1440.png)
 
@@ -42,8 +42,8 @@ the legal positions; the stated good-faith qualification does not become an
 invented categorical result for bad faith. The native notebook retains this
 separate experiment and migrates earlier craft records explicitly.
 
-[Open the published craft room](https://antonsoo.github.io/traditio/work.html),
-or start with [the painted-board recovery experiment](https://antonsoo.github.io/traditio/work.html#craft-recovery).
+[Open the published craft room](https://anthonymerx.github.io/traditio/work.html),
+or start with [the painted-board recovery experiment](https://anthonymerx.github.io/traditio/work.html#craft-recovery).
 The [public delivery review](docs/craft-publication.md) records the complete
 40-file hosted comparison and all four-room browser journeys. For a local copy,
 build and preview, then open `http://127.0.0.1:4367/traditio/work.html`.
@@ -96,7 +96,7 @@ textual gaps and old translation. Enlarge a page and pan with the keyboard.
 
 ## Rehearse the missing formality
 
-[Who speaks? Who transfers?](https://antonsoo.github.io/traditio/ceremony.html)
+[Who speaks? Who transfers?](https://anthonymerx.github.io/traditio/ceremony.html)
 opens the assumption behind the first case. Gaius gives acts to particular people:
 
 ```text
@@ -127,7 +127,7 @@ changing the arrangement starts a new sequence while preserving the explanation.
 
 ## The bank moved. Did the title?
 
-[Open the river workshop](https://antonsoo.github.io/traditio/river.html#river-bench).
+[Open the river workshop](https://anthonymerx.github.io/traditio/river.html#river-bench).
 This companion follows land, a tree and ownership through a history. Pin the torn
 piece at arrival, add roots and long attachment, then return to arrival: later
 facts must not rewrite the earlier result. Keep the original ending and branch
@@ -327,7 +327,7 @@ English is distinct from this workshop's translations. See the
 
 ## Contributing and license
 
-New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`f045dde`](https://github.com/antonsoo/traditio/tree/f045dde) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
+New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`f045dde`](https://github.com/anthonymerx/traditio/tree/f045dde) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
 
 [Contributing](CONTRIBUTING.md) describes the source and browser review process.
 Code, original drawings and new translations are [PolyForm Noncommercial 1.0.0](LICENSE).
