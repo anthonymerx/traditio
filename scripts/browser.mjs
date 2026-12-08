@@ -159,7 +159,7 @@ function checkSheet(bytes) {
   );
   assert.ok(html.includes("SIL OPEN FONT LICENSE"));
   assert.ok(html.includes("https://github.com/anthonymerx/traditio"), "Current license URL");
-  assert.ok(html.includes("Copyright (c) 2026 Anthony Mercer"));
+  assert.ok(html.includes("Copyright (c) 2026-2027 Anthony Mercer"));
   const native = /href="data:application\/json;charset=utf-8,([^"]+)"/.exec(html);
   assert.ok(native);
   return {

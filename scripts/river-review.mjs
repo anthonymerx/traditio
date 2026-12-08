@@ -96,7 +96,7 @@ function checkReading(bytes, expected) {
       .sort(),
   );
   assert.ok(html.includes("SIL OPEN FONT LICENSE"));
-  assert.ok(html.includes("Copyright (c) 2026 Anthony Mercer"));
+  assert.ok(html.includes("Copyright (c) 2026-2027 Anthony Mercer"));
   const native = /href="data:application\/json;charset=utf-8,([^"]+)"/.exec(html);
   assert.ok(native);
   assert.deepEqual(JSON.parse(decodeURIComponent(native[1])), expected);
@@ -269,7 +269,7 @@ try {
             "si modo",
             "Long attachment",
             "Your explanation",
-            "Copyright (c) 2026 Anthony Mercer",
+            "Copyright (c) 2026-2027 Anthony Mercer",
           ])
             assert.ok(text.includes(phrase), `Missing PDF phrase: ${phrase}`);
           const bbox = execFileSync("pdftotext", ["-bbox", pdf, "-"]).toString();
