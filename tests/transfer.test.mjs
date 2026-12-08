@@ -94,6 +94,20 @@ test("HTTP compression does not replace the decoded byte identity", async () => 
     payload,
   );
 });
+test("only a rejected transfer aborts its fetch signal", async (t) => {
+  const fetchFile = globalThis.fetch;
+  const signals = [];
+  t.mock.method(globalThis, "fetch", (url, options) => {
+    signals.push(options.signal);
+    return fetchFile(url, options);
+  });
+  await readTransfer(`${base}/gzip`, { bytes: payload.length });
+  await assert.rejects(readTransfer(`${base}/overflow`, { bytes: 50 }), /too many bytes/);
+  assert.deepEqual(
+    signals.map((signal) => signal.aborted),
+    [false, true],
+  );
+});
 test("caller cancellation retains its reason and stops an active read", async () => {
   const controller = new AbortController();
   const reason = new Error("The reader selected another page.");

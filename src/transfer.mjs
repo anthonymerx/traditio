@@ -75,6 +75,8 @@ export async function readTransfer(url, options) {
     onProgress?.(received, expected);
     return output.buffer;
   } catch (error) {
+    // Release a rejected or oversized body while preserving successful reads.
+    controller.abort();
     if (signal?.aborted) throw signal.reason ?? new DOMException("Canceled", "AbortError");
     if (timeoutKind) {
       const explanation =
@@ -91,8 +93,6 @@ export async function readTransfer(url, options) {
     clearTimeout(totalTimer);
     signal?.removeEventListener("abort", cancelled);
     options.activity?.removeEventListener("progress", activity);
-    // Also stop a rejected oversized response, rather than leaving it downloading.
-    controller.abort();
     reader?.releaseLock();
   }
 }
